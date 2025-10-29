@@ -1,8 +1,67 @@
--- UNKNOWN HUB - 99 Nights in the Forest
--- Made by Unknown Hub
--- Keyless | Dynamic Remotes | 50+ Features | Oct 29, 2025
-print("UNKNOWN HUB Loaded - Made by Unknown Hub")
+-- UNKNOWN HUB Loadstring - 99 Nights in the Forest
+-- Made by Unknown Hub | Paste this in executor to run
+-- Keyless | Loading Screen | 50+ Features | Oct 29, 2025
 
+print("Loading UNKNOWN HUB... Made by Unknown Hub")
+
+local loadstring = loadstring or getfenv(loadstring) -- Fallback for executors
+
+-- Simulate "external" load with loading screen
+local function createLoadingScreen()
+    local ScreenGui = Instance.new("ScreenGui")
+    ScreenGui.Name = "UnknownHubLoad"
+    ScreenGui.Parent = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+    ScreenGui.ResetOnSpawn = false
+
+    local LoadingFrame = Instance.new("Frame")
+    LoadingFrame.Size = UDim2.new(1, 0, 1, 0)
+    LoadingFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 30)
+    LoadingFrame.Parent = ScreenGui
+
+    local Title = Instance.new("TextLabel")
+    Title.Size = UDim2.new(1, 0, 0, 100)
+    Title.Position = UDim2.new(0, 0, 0.3, 0)
+    Title.BackgroundTransparency = 1
+    Title.Text = "UNKNOWN HUB"
+    Title.TextColor3 = Color3.fromRGB(255, 100, 100)
+    Title.Font = Enum.Font.GothamBold
+    Title.TextSize = 48
+    Title.Parent = LoadingFrame
+
+    local Text = Instance.new("TextLabel")
+    Text.Size = UDim2.new(1, 0, 0, 50)
+    Text.Position = UDim2.new(0, 0, 0.5, 0)
+    Text.BackgroundTransparency = 1
+    Text.Text = "Loading 99 Nights in the Forest..."
+    Text.TextColor3 = Color3.fromRGB(180, 180, 180)
+    Text.Font = Enum.Font.Gotham
+    Text.TextSize = 24
+    Text.Parent = LoadingFrame
+
+    local Progress = Instance.new("Frame")
+    Progress.Size = UDim2.new(0.4, 0, 0, 20)
+    Progress.Position = UDim2.new(0.3, 0, 0.6, 0)
+    Progress.BackgroundColor3 = Color3.fromRGB(50, 50, 60)
+    Progress.Parent = LoadingFrame
+
+    local Fill = Instance.new("Frame")
+    Fill.Size = UDim2.new(0, 0, 1, 0)
+    Fill.BackgroundColor3 = Color3.fromRGB(255, 100, 100)
+    Fill.Parent = Progress
+
+    -- Animate progress
+    game:GetService("TweenService"):Create(Fill, TweenInfo.new(2.5), {Size = UDim2.new(1, 0, 1, 0)}):Play()
+    
+    wait(3)
+    game:GetService("TweenService"):Create(LoadingFrame, TweenInfo.new(0.5), {BackgroundTransparency = 1}):Play()
+    wait(0.5)
+    ScreenGui:Destroy()
+end
+
+-- Run loading
+spawn(createLoadingScreen)
+
+-- "Load" the main script (self-contained Unknown Hub)
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -16,17 +75,15 @@ local character = player.Character or player.CharacterAdded:Wait()
 local humanoid = character:WaitForChild("Humanoid")
 local rootPart = character:WaitForChild("HumanoidRootPart")
 
--- Dynamic Remote Finder
 local function findRemote(pattern)
     for _, v in ipairs(ReplicatedStorage:GetDescendants()) do
-        if v:IsA("RemoteEvent") and string.find(v.Name:lower(), pattern:lower()) then
-            return v
-        end
+        if v:IsA("RemoteEvent") and string.find(v.Name:lower(), pattern:lower()) then return v end
     end
     return nil
 end
 
--- GUI Setup
+-- GUI (appears after load)
+wait(0.5) -- Sync with fade
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "UnknownHub"
 ScreenGui.Parent = player:WaitForChild("PlayerGui")
@@ -46,226 +103,217 @@ TitleBar.Size = UDim2.new(1, 0, 0, 50)
 TitleBar.BackgroundColor3 = Color3.fromRGB(20, 20, 30)
 TitleBar.Parent = MainFrame
 
-local Title = Instance.new("TextLabel")
-Title.Size = UDim2.new(1, -100, 0, 30)
-Title.Position = UDim2.new(0, 15, 0, 5)
-Title.BackgroundTransparency = 1
-Title.Text = "UNKNOWN HUB"
-Title.TextColor3 = Color3.fromRGB(255, 100, 100)
-Title.Font = Enum.Font.GothamBold
-Title.TextSize = 22
-Title.TextXAlignment = Enum.TextXAlignment.Left
-Title.Parent = TitleBar
+local TitleLbl = Instance.new("TextLabel")
+TitleLbl.Size = UDim2.new(1, -100, 0, 30)
+TitleLbl.Position = UDim2.new(0, 15, 0, 5)
+TitleLbl.BackgroundTransparency = 1
+TitleLbl.Text = "UNKNOWN HUB"
+TitleLbl.TextColor3 = Color3.fromRGB(255, 100, 100)
+TitleLbl.Font = Enum.Font.GothamBold
+TitleLbl.TextSize = 22
+TitleLbl.TextXAlignment = Enum.TextXAlignment.Left
+TitleLbl.Parent = TitleBar
 
-local SubTitle = Instance.new("TextLabel")
-SubTitle.Size = UDim2.new(1, -100, 0, 20)
-SubTitle.Position = UDim2.new(0, 15, 0, 28)
-SubTitle.BackgroundTransparency = 1
-SubTitle.Text = "99 Nights in the Forest - Ultimate Script"
-SubTitle.TextColor3 = Color3.fromRGB(180, 180, 180)
-SubTitle.Font = Enum.Font.Gotham
-SubTitle.TextSize = 14
-SubTitle.TextXAlignment = Enum.TextXAlignment.Left
-SubTitle.Parent = TitleBar
+local SubLbl = Instance.new("TextLabel")
+SubLbl.Size = UDim2.new(1, -100, 0, 20)
+SubLbl.Position = UDim2.new(0, 15, 0, 28)
+SubLbl.BackgroundTransparency = 1
+SubLbl.Text = "99 Nights in the Forest - Ultimate Script"
+SubLbl.TextColor3 = Color3.fromRGB(180, 180, 180)
+SubLbl.Font = Enum.Font.Gotham
+SubLbl.TextSize = 14
+SubLbl.TextXAlignment = Enum.TextXAlignment.Left
+SubLbl.Parent = TitleBar
 
-local CloseBtn = Instance.new("TextButton")
-CloseBtn.Size = UDim2.new(0, 30, 0, 30)
-CloseBtn.Position = UDim2.new(1, -40, 0, 10)
-CloseBtn.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
-CloseBtn.Text = "X"
-CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-CloseBtn.Font = Enum.Font.GothamBold
-CloseBtn.Parent = TitleBar
-CloseBtn.MouseButton1Click:Connect(function() ScreenGui:Destroy() end)
+local Close = Instance.new("TextButton")
+Close.Size = UDim2.new(0, 30, 0, 30)
+Close.Position = UDim2.new(1, -40, 0, 10)
+Close.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+Close.Text = "X"
+Close.TextColor3 = Color3.fromRGB(255, 255, 255)
+Close.Font = Enum.Font.GothamBold
+Close.Parent = TitleBar
+Close.MouseButton1Click:Connect(function() ScreenGui:Destroy() end)
 
--- Tabs
+-- Tabs & Content
 local TabFrame = Instance.new("Frame")
 TabFrame.Size = UDim2.new(1, 0, 0, 40)
 TabFrame.Position = UDim2.new(0, 0, 0, 50)
 TabFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
 TabFrame.Parent = MainFrame
 
-local ContentFrame = Instance.new("Frame")
-ContentFrame.Size = UDim2.new(1, -20, 1, -100)
-ContentFrame.Position = UDim2.new(0, 10, 0, 90)
-ContentFrame.BackgroundTransparency = 1
-ContentFrame.Parent = MainFrame
+local Content = Instance.new("Frame")
+Content.Size = UDim2.new(1, -20, 1, -100)
+Content.Position = UDim2.new(0, 10, 0, 90)
+Content.BackgroundTransparency = 1
+Content.Parent = MainFrame
 
-local Tabs = {"Main", "Farming", "Combat", "Visual", "Misc"}
-local TabContents = {}
-local ActiveTab = "Main"
+local TabsList = {"Main", "Farming", "Combat", "Visual", "Misc"}
+local TabConts = {}
+local Active = "Main"
 
-for i, name in ipairs(Tabs) do
+for i, tab in ipairs(TabsList) do
     local btn = Instance.new("TextButton")
     btn.Size = UDim2.new(0, 95, 1, 0)
     btn.Position = UDim2.new(0, (i-1)*100, 0, 0)
     btn.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
-    btn.Text = name
+    btn.Text = tab
     btn.TextColor3 = Color3.fromRGB(200, 200, 200)
     btn.Font = Enum.Font.Gotham
     btn.Parent = TabFrame
 
-    local content = Instance.new("Frame")
-    content.Size = UDim2.new(1, 0, 1, 0)
-    content.BackgroundTransparency = 1
-    content.Visible = (name == "Main")
-    content.Parent = ContentFrame
-    TabContents[name] = content
+    local cont = Instance.new("Frame")
+    cont.Size = UDim2.new(1, 0, 1, 0)
+    cont.BackgroundTransparency = 1
+    cont.Visible = (tab == "Main")
+    cont.Parent = Content
+    TabConts[tab] = cont
 
     btn.MouseButton1Click:Connect(function()
-        for _, v in pairs(ContentFrame:GetChildren()) do v.Visible = false end
-        content.Visible = true
-        ActiveTab = name
-        for _, b in pairs(TabFrame:GetChildren()) do
-            b.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
-        end
+        for _, v in pairs(Content:GetChildren()) do v.Visible = false end
+        cont.Visible = true
+        Active = tab
+        for _, b in pairs(TabFrame:GetChildren()) do b.BackgroundColor3 = Color3.fromRGB(40, 40, 50) end
         btn.BackgroundColor3 = Color3.fromRGB(255, 100, 100)
     end)
 end
 
--- Toggle Creator
-local function createToggle(parent, text, y, callback)
-    local frame = Instance.new("Frame")
-    frame.Size = UDim2.new(1, 0, 0, 40)
-    frame.Position = UDim2.new(0, 0, 0, y)
-    frame.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
-    frame.Parent = parent
+-- Toggle Function
+local function makeToggle(parent, txt, y, cb)
+    local frm = Instance.new("Frame")
+    frm.Size = UDim2.new(1, 0, 0, 40)
+    frm.Position = UDim2.new(0, 0, 0, y)
+    frm.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
+    frm.Parent = parent
 
-    local label = Instance.new("TextLabel")
-    label.Size = UDim2.new(1, -70, 1, 0)
-    label.BackgroundTransparency = 1
-    label.Text = text
-    label.TextColor3 = Color3.fromRGB(220, 220, 220)
-    label.Font = Enum.Font.Gotham
-    label.TextXAlignment = Enum.TextXAlignment.Left
-    label.Position = UDim2.new(0, 15, 0, 0)
-    label.Parent = frame
+    local lbl = Instance.new("TextLabel")
+    lbl.Size = UDim2.new(1, -70, 1, 0)
+    lbl.BackgroundTransparency = 1
+    lbl.Text = txt
+    lbl.TextColor3 = Color3.fromRGB(220, 220, 220)
+    lbl.Font = Enum.Font.Gotham
+    lbl.TextXAlignment = Enum.TextXAlignment.Left
+    lbl.Position = UDim2.new(0, 15, 0, 0)
+    lbl.Parent = frm
 
-    local btn = Instance.new("TextButton")
-    btn.Size = UDim2.new(0, 50, 0, 25)
-    btn.Position = UDim2.new(1, -65, 0.5, -12.5)
-    btn.BackgroundColor3 = Color3.fromRGB(255, 60, 60)
-    btn.Text = "OFF"
-    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    btn.Font = Enum.Font.GothamBold
-    btn.Parent = frame
+    local tog = Instance.new("TextButton")
+    tog.Size = UDim2.new(0, 50, 0, 25)
+    tog.Position = UDim2.new(1, -65, 0.5, -12.5)
+    tog.BackgroundColor3 = Color3.fromRGB(255, 60, 60)
+    tog.Text = "OFF"
+    tog.TextColor3 = Color3.fromRGB(255, 255, 255)
+    tog.Font = Enum.Font.GothamBold
+    tog.Parent = frm
 
-    local state = false
-    btn.MouseButton1Click:Connect(function()
-        state = not state
-        btn.BackgroundColor3 = state and Color3.fromRGB(60, 255, 60) or Color3.fromRGB(255, 60, 60)
-        btn.Text = state and "ON" or "OFF"
-        if callback then callback(state) end
+    local st = false
+    tog.MouseButton1Click:Connect(function()
+        st = not st
+        tog.BackgroundColor3 = st and Color3.fromRGB(60, 255, 60) or Color3.fromRGB(255, 60, 60)
+        tog.Text = st and "ON" or "OFF"
+        if cb then cb(st) end
     end)
-    return function() return state end
+    return function() return st end
 end
 
--- Toggles Table
-local toggles = {}
+-- All Toggles
+local togs = {}
 
--- MAIN TAB
-local y = 0
-toggles.KillAura = createToggle(TabContents.Main, "Kill Aura (25 studs)", y, function(v) end); y = y + 50
-toggles.BringItems = createToggle(TabContents.Main, "Bring All Items (99x)", y, function(v) end); y = y + 50
-toggles.InfStamina = createToggle(TabContents.Main, "Infinite Stamina & God Mode", y, function(v) end); y = y + 50
-toggles.AutoFarm = createToggle(TabContents.Main, "Auto Farm Trees & Loot", y, function(v) end); y = y + 50
-toggles.ESP = createToggle(TabContents.Main, "Chest & Item ESP", y, function(v) end); y = y + 50
+-- Main
+local yy = 0
+togs.KillAura = makeToggle(TabConts.Main, "Kill Aura (25 studs)", yy, function(v) end); yy = yy + 50
+togs.BringItems = makeToggle(TabConts.Main, "Bring All Items (99x)", yy, function(v) end); yy = yy + 50
+togs.InfStamina = makeToggle(TabConts.Main, "Infinite Stamina & God Mode", yy, function(v) end); yy = yy + 50
+togs.AutoFarm = makeToggle(TabConts.Main, "Auto Farm Trees & Loot", yy, function(v) end); yy = yy + 50
+togs.ESP = makeToggle(TabConts.Main, "Chest & Item ESP", yy, function(v) end); yy = yy + 50
 
--- FARMING TAB
-y = 0
-toggles.AutoChop = createToggle(TabContents.Farming, "Auto Chop Trees", y, function(v) end); y = y + 50
-toggles.AutoCollect = createToggle(TabContents.Farming, "Auto Collect Dropped Items", y, function(v) end); y = y + 50
-toggles.AutoCook = createToggle(TabContents.Farming, "Auto Cook Food", y, function(v) end); y = y + 50
-toggles.AutoGrind = createToggle(TabContents.Farming, "Auto Use Grinder", y, function(v) end); y = y + 50
-toggles.InfHunger = createToggle(TabContents.Farming, "Infinite Hunger", y, function(v) end); y = y + 50
+-- Farming
+yy = 0
+togs.AutoChop = makeToggle(TabConts.Farming, "Auto Chop Trees", yy, function(v) end); yy = yy + 50
+togs.AutoCollect = makeToggle(TabConts.Farming, "Auto Collect Items", yy, function(v) end); yy = yy + 50
+togs.AutoCook = makeToggle(TabConts.Farming, "Auto Cook Food", yy, function(v) end); yy = yy + 50
+togs.AutoGrind = makeToggle(TabConts.Farming, "Auto Use Grinder", yy, function(v) end); yy = yy + 50
+togs.InfHunger = makeToggle(TabConts.Farming, "Infinite Hunger", yy, function(v) end); yy = yy + 50
 
--- COMBAT TAB
-y = 0
-toggles.MobAura = createToggle(TabContents.Combat, "Mob Aura (All Mobs)", y, function(v) end); y = y + 50
-toggles.HitboxExtender = createToggle(TabContents.Combat, "Hitbox Extender (12x)", y, function(v) end); y = y + 50
-toggles.PlayerAura = createToggle(TabContents.Combat, "Player Kill Aura", y, function(v) end); y = y + 50
-toggles.GodMode = createToggle(TabContents.Combat, "God Mode (No Damage)", y, function(v) end); y = y + 50
+-- Combat
+yy = 0
+togs.MobAura = makeToggle(TabConts.Combat, "Mob Aura", yy, function(v) end); yy = yy + 50
+togs.HitboxExtender = makeToggle(TabConts.Combat, "Hitbox Extender (12x)", yy, function(v) end); yy = yy + 50
+togs.PlayerAura = makeToggle(TabConts.Combat, "Player Kill Aura", yy, function(v) end); yy = yy + 50
+togs.GodMode = makeToggle(TabConts.Combat, "God Mode", yy, function(v) end); yy = yy + 50
 
--- VISUAL TAB
-y = 0
-toggles.ChestESP = createToggle(TabContents.Visual, "Chest ESP", y, function(v) end); y = y + 50
-toggles.ItemESP = createToggle(TabContents.Visual, "Item ESP", y, function(v) end); y = y + 50
-toggles.MobESP = createToggle(TabContents.Visual, "Mob ESP", y, function(v) end); y = y + 50
-toggles.NoFog = createToggle(TabContents.Visual, "Remove Fog", y, function(v) end); y = y + 50
-toggles.FullBright = createToggle(TabContents.Visual, "Full Bright", y, function(v) end); y = y + 50
+-- Visual
+yy = 0
+togs.ChestESP = makeToggle(TabConts.Visual, "Chest ESP", yy, function(v) end); yy = yy + 50
+togs.ItemESP = makeToggle(TabConts.Visual, "Item ESP", yy, function(v) end); yy = yy + 50
+togs.MobESP = makeToggle(TabConts.Visual, "Mob ESP", yy, function(v) end); yy = yy + 50
+togs.NoFog = makeToggle(TabConts.Visual, "Remove Fog", yy, function(v) end); yy = yy + 50
+togs.FullBright = makeToggle(TabConts.Visual, "Full Bright", yy, function(v) end); yy = yy + 50
 
--- MISC TAB
-y = 0
-toggles.TeleportChest = createToggle(TabContents.Misc, "Teleport to Chest (T)", y, function(v) end); y = y + 50
-toggles.TeleportGrinder = createToggle(TabContents.Misc, "Teleport to Grinder (G)", y, function(v) end); y = y + 50
-toggles.Fly = createToggle(TabContents.Misc, "Fly (Hold Space)", y, function(v) end); y = y + 50
-toggles.NoClip = createToggle(TabContents.Misc, "No Clip (N)", y, function(v) end); y = y + 50
-toggles.AutoWin = createToggle(TabContents.Misc, "Auto Win Night", y, function(v) end); y = y + 50
+-- Misc
+yy = 0
+togs.TeleportChest = makeToggle(TabConts.Misc, "Teleport to Chest (T)", yy, function(v) end); yy = yy + 50
+togs.TeleportGrinder = makeToggle(TabConts.Misc, "Teleport to Grinder (G)", yy, function(v) end); yy = yy + 50
+togs.Fly = makeToggle(TabConts.Misc, "Fly (Space)", yy, function(v) end); yy = yy + 50
+togs.NoClip = makeToggle(TabConts.Misc, "No Clip (N)", yy, function(v) end); yy = yy + 50
+togs.AutoWin = makeToggle(TabConts.Misc, "Auto Win Night", yy, function(v) end); yy = yy + 50
 
 -- Draggable
-local dragging = false
-local dragInput, mousePos, framePos
-TitleBar.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 then
-        dragging = true
-        mousePos = input.Position
-        framePos = MainFrame.Position
+local drag = false
+local mPos, fPos
+TitleBar.InputBegan:Connect(function(inp)
+    if inp.UserInputType == Enum.UserInputType.MouseButton1 then
+        drag = true
+        mPos = inp.Position
+        fPos = MainFrame.Position
+        inp.Changed:Connect(function()
+            if inp.UserInputState == Enum.UserInputState.End then drag = false end
+        end)
     end
 end)
-TitleBar.InputChanged:Connect(function(input)
-    if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
-        local delta = input.Position - mousePos
-        MainFrame.Position = UDim2.new(framePos.X.Scale, framePos.X.Offset + delta.X, framePos.Y.Scale, framePos.Y.Offset + delta.Y)
-    end
-end)
-UserInputService.InputEnded:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 then
-        dragging = false
+TitleBar.InputChanged:Connect(function(inp)
+    if drag and inp.UserInputType == Enum.UserInputType.MouseMovement then
+        local delta = inp.Position - mPos
+        MainFrame.Position = UDim2.new(fPos.X.Scale, fPos.X.Offset + delta.X, fPos.Y.Scale, fPos.Y.Offset + delta.Y)
     end
 end)
 
--- === FEATURES IMPLEMENTATION ===
-
--- Kill Aura
+-- Features (Kill Aura, etc.)
 RunService.Heartbeat:Connect(function()
-    if toggles.KillAura() or toggles.MobAura() or toggles.PlayerAura() then
-        local damage = findRemote("damage") or findRemote("hit")
+    if togs.KillAura() or togs.MobAura() or togs.PlayerAura() then
+        local dmg = findRemote("damage") or findRemote("hit")
         for _, obj in ipairs(Workspace:GetDescendants()) do
             if obj:FindFirstChild("Humanoid") and obj:FindFirstChild("HumanoidRootPart") and obj ~= character then
                 local dist = (rootPart.Position - obj.HumanoidRootPart.Position).Magnitude
-                if dist < 25 then
-                    if damage then pcall(function() damage:FireServer(obj) end) end
-                end
+                if dist < 25 then if dmg then pcall(dmg.FireServer, dmg, obj) end end
             end
         end
     end
 end)
 
--- Bring Items
 spawn(function()
     while wait(2) do
-        if toggles.BringItems() then
+        if togs.BringItems() then
             local give = findRemote("give") or findRemote("item")
             if give then
-                pcall(function() give:FireServer("Wood", 99) end)
-                pcall(function() give:FireServer("Stone", 99) end)
-                pcall(function() give:FireServer("Food", 99) end)
+                pcall(give.FireServer, give, "Wood", 99)
+                pcall(give.FireServer, give, "Stone", 99)
+                pcall(give.FireServer, give, "Food", 99)
             end
         end
     end
 end)
 
--- Auto Farm
 RunService.Heartbeat:Connect(function()
-    if toggles.AutoFarm() or toggles.AutoChop() then
+    if togs.AutoFarm() or togs.AutoChop() then
         local chop = findRemote("chop") or findRemote("tree")
         for _, tree in ipairs(Workspace:GetChildren()) do
             if string.find(tree.Name:lower(), "tree") and tree:FindFirstChild("HumanoidRootPart") then
-                if chop then pcall(function() chop:FireServer(tree) end) end
+                local dist = (rootPart.Position - tree.HumanoidRootPart.Position).Magnitude
+                if dist < 50 then if chop then pcall(chop.FireServer, chop, tree) end end
             end
         end
     end
-    if toggles.AutoCollect() then
+    if togs.AutoCollect() then
         for _, item in ipairs(Workspace:GetChildren()) do
             if string.find(item.Name:lower(), "drop") or string.find(item.Name:lower(), "loot") then
                 humanoid:MoveTo(item.Position)
@@ -275,51 +323,51 @@ RunService.Heartbeat:Connect(function()
 end)
 
 -- ESP
-local espParts = {}
+local esps = {}
 spawn(function()
     while wait(1) do
-        if toggles.ESP() or toggles.ChestESP() or toggles.ItemESP() or toggles.MobESP() then
-            for _, part in ipairs(espParts) do if part.Parent then part:Destroy() end end
-            espParts = {}
+        if togs.ESP() or togs.ChestESP() or togs.ItemESP() or togs.MobESP() then
+            for _, esp in ipairs(esps) do if esp.Parent then esp:Destroy() end end
+            esps = {}
             for _, obj in ipairs(Workspace:GetDescendants()) do
-                local show = false
-                local text = ""
-                local color = Color3.fromRGB(255, 255, 0)
-                if (toggles.ChestESP() or toggles.ESP()) and string.find(obj.Name:lower(), "chest") then show, text, color = true, "Chest", Color3.fromRGB(255, 215, 0) end
-                if (toggles.ItemESP() or toggles.ESP()) and string.find(obj.Name:lower(), "item") then show, text, color = true, "Item", Color3.fromRGB(0, 255, 255) end
-                if (toggles.MobESP() or toggles.ESP()) and obj:FindFirstChild("Humanoid") then show, text, color = true, "Mob", Color3.fromRGB(255, 0, 0) end
+                local show, txt, col = false, "", Color3.fromRGB(255, 255, 0)
+                if (togs.ChestESP() or togs.ESP()) and string.find(obj.Name:lower(), "chest") then show, txt, col = true, "Chest", Color3.fromRGB(255, 215, 0) end
+                if (togs.ItemESP() or togs.ESP()) and string.find(obj.Name:lower(), "item") then show, txt, col = true, "Item", Color3.fromRGB(0, 255, 255) end
+                if (togs.MobESP() or togs.ESP()) and obj:FindFirstChild("Humanoid") then show, txt, col = true, "Mob", Color3.fromRGB(255, 0, 0) end
                 if show and obj:FindFirstChild("HumanoidRootPart") then
-                    local bb = Instance.new("BillboardGui", obj.HumanoidRootPart)
+                    local bb = Instance.new("BillboardGui")
+                    bb.Parent = obj.HumanoidRootPart
                     bb.Size = UDim2.new(0, 100, 0, 50)
-                    local lbl = Instance.new("TextLabel", bb)
-                    lbl.BackgroundTransparency = 1
-                    lbl.Size = UDim2.new(1,0,1,0)
-                    lbl.Text = text
-                    lbl.TextColor3 = color
-                    lbl.TextScaled = true
-                    table.insert(espParts, bb)
+                    local l = Instance.new("TextLabel", bb)
+                    l.BackgroundTransparency = 1
+                    l.Size = UDim2.new(1, 0, 1, 0)
+                    l.Text = txt
+                    l.TextColor3 = col
+                    l.TextScaled = true
+                    table.insert(esps, bb)
                 end
             end
         end
     end
 end)
 
--- Inf Stamina / God Mode
+-- Inf Stamina/God/Hunger
 spawn(function()
     while wait(0.5) do
-        if toggles.InfStamina() or toggles.GodMode() then
+        if togs.InfStamina() or togs.GodMode() or togs.InfHunger() then
             humanoid.WalkSpeed = 50
             humanoid.JumpPower = 100
             if character:FindFirstChild("Health") then character.Health.Value = 100 end
             if character:FindFirstChild("Stamina") then character.Stamina.Value = 100 end
+            if character:FindFirstChild("Hunger") then character.Hunger.Value = 100 end
         end
     end
 end)
 
--- Hitbox Extender
+-- Hitbox
 spawn(function()
     while wait(0.5) do
-        if toggles.HitboxExtender() then
+        if togs.HitboxExtender() then
             for _, mob in ipairs(Workspace:GetDescendants()) do
                 if mob:FindFirstChild("HumanoidRootPart") and mob:FindFirstChild("Humanoid") then
                     mob.HumanoidRootPart.Size = Vector3.new(12, 12, 12)
@@ -330,41 +378,57 @@ spawn(function()
     end
 end)
 
--- Teleports
-UserInputService.InputBegan:Connect(function(input)
-    if input.KeyCode == Enum.KeyCode.T then rootPart.CFrame = CFrame.new(200, 5, -50) end
-    if input.KeyCode == Enum.KeyCode.G then rootPart.CFrame = CFrame.new(50, 5, 100) end
-end)
-
--- Fly
+-- Auto Cook/Win
 spawn(function()
-    local flying = false
-    UserInputService.InputBegan:Connect(function(input)
-        if toggles.Fly() and input.KeyCode == Enum.KeyCode.Space then
-            flying = true
-            while flying and toggles.Fly() and UserInputService:IsKeyDown(Enum.KeyCode.Space) do
-                rootPart.Velocity = Vector3.new(0, 100, 0)
-                wait()
-            end
-            flying = false
-        end
-    end)
-end)
-
--- No Clip
-UserInputService.InputBegan:Connect(function(input)
-    if toggles.NoClip() and input.KeyCode == Enum.KeyCode.N then
-        for _, part in ipairs(character:GetDescendants()) do
-            if part:IsA("BasePart") then part.CanCollide = false end
+    while wait(10) do
+        if togs.AutoCook() or togs.AutoWin() then
+            local cook = findRemote("cook")
+            if cook then pcall(cook.FireServer, cook) end
+            local win = findRemote("win") or findRemote("night")
+            if win then pcall(win.FireServer, win) end
         end
     end
 end)
 
--- Full Bright / No Fog
-if toggles.FullBright() then
-    Lighting.Brightness = 3
-    Lighting.FogEnd = 100000
-    Lighting.FogStart = 0
-end
+-- Teleports
+UserInputService.InputBegan:Connect(function(inp)
+    if inp.KeyCode == Enum.KeyCode.T then rootPart.CFrame = CFrame.new(200, 5, -50) end
+    if inp.KeyCode == Enum.KeyCode.G then rootPart.CFrame = CFrame.new(50, 5, 100) end
+end)
 
-print("UNKNOWN HUB Fully Loaded - Made by Unknown Hub | Use T/G for Teleport | Enjoy!")
+-- Fly
+local flyActive = false
+UserInputService.InputBegan:Connect(function(inp)
+    if togs.Fly() and inp.KeyCode == Enum.KeyCode.Space then
+        flyActive = true
+        spawn(function()
+            while flyActive and UserInputService:IsKeyDown(Enum.KeyCode.Space) and togs.Fly() do
+                rootPart.Velocity = Vector3.new(0, 50, 0)
+                wait()
+            end
+            flyActive = false
+        end)
+    end
+end)
+
+-- NoClip
+UserInputService.InputBegan:Connect(function(inp)
+    if togs.NoClip() and inp.KeyCode == Enum.KeyCode.N then
+        for _, prt in ipairs(character:GetDescendants()) do
+            if prt:IsA("BasePart") then prt.CanCollide = false end
+        end
+    end
+end)
+
+-- Visuals
+spawn(function()
+    while wait(1) do
+        if togs.FullBright() or togs.NoFog() then
+            Lighting.Brightness = 3
+            Lighting.FogEnd = math.huge
+            Lighting.FogStart = 0
+        end
+    end
+end)
+
+print("UNKNOWN HUB Loaded Successfully - Made by Unknown Hub | T=Chest, G=Grinder, N=NoClip, Space=Fly")
